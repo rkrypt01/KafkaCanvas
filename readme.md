@@ -77,9 +77,9 @@ cd /opt/kafka
 bin/kafka-server-start.sh config/server.properties
 
 # Terminal 3: Create topics (increase partitions as per no of workers)
-bin/kafka-topics.sh --create --topic tasks --bootstrap-server 10.15.43.81:9092 --partitions 2 --replication-factor 1
-bin/kafka-topics.sh --create --topic results --bootstrap-server 10.15.43.81:9092 --partitions 1 --replication-factor 1
-bin/kafka-topics.sh --create --topic heartbeats --bootstrap-server 10.15.43.81:9092 --partitions 1 --replication-factor 1
+bin/kafka-topics.sh --create --topic tasks --bootstrap-server <zerotier_ip>:9092 --partitions 2 --replication-factor 1
+bin/kafka-topics.sh --create --topic results --bootstrap-server <zerotier_ip>:9092 --partitions 1 --replication-factor 1
+bin/kafka-topics.sh --create --topic heartbeats --bootstrap-server <zerotier_ip>:9092 --partitions 1 --replication-factor 1
 ```
 
 #### 2. Start Workers (Node 3 & 4)
@@ -104,19 +104,19 @@ And acess web interface.
 
 #### Check Active Workers
 ```bash
-bin/kafka-consumer-groups.sh --bootstrap-server 10.15.43.81:9092 --group image-workers --describe
+bin/kafka-consumer-groups.sh --bootstrap-server <zerotier_ip>:9092 --group image-workers --describe
 ```
 
 #### Monitor Live Messages
 ```bash
 # Watch tasks
-bin/kafka-console-consumer.sh --bootstrap-server 10.15.43.81:9092 --topic tasks
+bin/kafka-console-consumer.sh --bootstrap-server <zerotier_ip>:9092 --topic tasks
 
 # Watch results
-bin/kafka-console-consumer.sh --bootstrap-server 10.15.43.81:9092 --topic results
+bin/kafka-console-consumer.sh --bootstrap-server <zerotier_ip>:9092 --topic results
 
 # Watch heartbeats
-bin/kafka-console-consumer.sh --bootstrap-server 10.15.43.81:9092 --topic heartbeats
+bin/kafka-console-consumer.sh --bootstrap-server <zerotier_ip>:9092 --topic heartbeats
 ```
 
 ## Performance
