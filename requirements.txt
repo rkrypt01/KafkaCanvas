@@ -1,0 +1,9 @@
+confluent-kafka
+opencv-python
+pillow
+numpy
+fastapi
+uvicorn
+python-multipart
+aiofiles
+jinja2
